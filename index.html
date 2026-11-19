@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cheng Xuan & Ingrid's Wedding</title>
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Cheng Xuan & Ingrid</h1>
+            <p>May 15, 2027 | HAUS217</p>
+        </header>
+
+        <section>
+            <h2>Our Love Story</h2>
+            <p>From our first coffee date on a rainy afternoon to traveling across three continents together, we’re ready for our biggest adventure yet.</p>
+        </section>
+
+        <section>
+            <h2>Theme & Attire</h2>
+            <p>Our wedding theme is "Whimsical Medieval Garden."<br>
+            Come dressed in comfortable attire with a touch of medieval and floral flair!<br>
+            <br>
+            <em><small>Psst... Really, just come as yourselves. We want you to be comfortable and enjoy the day with us!</em></small>
+            </p>
+        </section>
+
+        <section>
+            <h2>Details</h2>
+            <div class="detail-item">
+                <strong>Address</strong>
+                <p>217 Lavender Street, Singapore 338772</p>
+            </div>
+            <div class="detail-item">
+                <strong>How to Get There</strong>
+                <p>(Insert directions here)</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Wedding Schedule</h2>
+            <div class="schedule-item">
+                <strong>3:00 PM</strong> — Ceremony at The Botanical Gardens
+            </div>
+            <div class="schedule-item">
+                <strong>5:00 PM</strong> — Cocktail Hour & Reception
+            </div>
+        </section>
+
+        <section>
+            <h2>RSVP</h2>
+            <form id="rsvpForm">
+                <label for="name">Full Name(s):</label>
+                <input type="text" id="name" name="name" required placeholder="e.g., Aurora">
+                <br>
+
+                <label for="status">Will you attend?</label>
+                <select id="status" name="status">
+                    <option value="">--Select--</option>
+                    <option value="yes">Joyfully Accept</option>
+                    <option value="no">Regretfully Decline</option>
+                </select>
+                <br>
+
+                <label for="company">Bringing someone?</label>
+                <select id="company" name="company" onchange="toggleTextBox()">
+                    <option value="">--Select--</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+
+                <!-- Hidden TextBox -->
+                <div id="additionalGuestName" style="display: none; margin-top: 10px;"> <!-- This div is hidden by default and will be shown when the user selects "Yes" for bringing someone. -->
+                    <label for="guestName">Guest Name:</label>
+                    <input type="text" id="guestName" name="guestName" placeholder="Full Name">
+                </div>
+                <br>
+
+                <label for="dietary">Dietary Restrictions:</label>
+                <input type="text" id="dietary" name="dietary" placeholder="Vegan, gluten-free, etc.">
+                <br>
+
+                <button type="submit">Send RSVP</button>
+            </form>
+            <p id="rsvpMessage" style="margin-top: 15px; font-weight: bold; color: var(--primary-color);"></p>
+        </section>
+
+        <script>
+            function toggleTextBox() {
+                const dropdown = document.getElementById("company");
+                const container = document.getElementById("additionalGuestName");
+
+                // Check if the selected value is 'yes'
+                if (dropdown.value === "yes") {
+                    container.style.display = "block"; // Show the text box
+                } else {
+                    container.style.display = "none";  // Hide the text box
+                    document.getElementById("guestName").value = ""; // Clear input if hidden
+                }
+            }
+
+            document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.getElementById('rsvpMessage').textContent = "Thank you! Your RSVP has been recorded.";
+                this.reset();
+            });
+        </script>
+    </body>
+</html>
