@@ -68,7 +68,7 @@
                 <br>
 
                 <label for="status">Will you attend?</label>
-                <select id="status" name="status">
+                <select id="status" name="status" required>
                     <option value="">--Select--</option>
                     <option value="yes">Joyfully Accept</option>
                     <option value="no">Regretfully Decline</option>
@@ -85,7 +85,7 @@
                 <!-- Hidden TextBox -->
                 <div id="additionalGuestName" style="display: none; margin-top: 10px;"> <!-- This div is hidden by default and will be shown when the user selects "Yes" for bringing someone. -->
                     <label for="guestName">Guest Name:</label>
-                    <input type="text" id="guestName" name="guestName" placeholder="Full Name">
+                    <input type="text" id="guestName" name="guestName" placeholder="e.g. Freya">
                 </div>
                 <br>
 
@@ -99,23 +99,55 @@
         </section>
 
         <script>
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzkKkqDErfbdXKQzq-XMjJ6EaSfQNf8yx0vKA5YqnK4GA9F-qCjD8N1BZVa76WEmgo/exec';
+
             function toggleTextBox() {
                 const dropdown = document.getElementById("company");
                 const container = document.getElementById("additionalGuestName");
+                const guestInput = document.getElementById("guestName");
 
                 // Check if the selected value is 'yes'
                 if (dropdown.value === "yes") {
                     container.style.display = "block"; // Show the text box
+                    guestInput.required = true;
                 } else {
                     container.style.display = "none";  // Hide the text box
                     document.getElementById("guestName").value = ""; // Clear input if hidden
+                    guestInput.required = false;
+                    guestInput.value = "";
                 }
             }
 
-            document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
-                document.getElementById('rsvpMessage').textContent = "Thank you! Your RSVP has been recorded.";
-                this.reset();
+
+                const form = this;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const messageEl = document.getElementById('rsvpMessage');
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                messageEl.textContent = '';
+
+                try {
+                    const formData = new FormData(form);
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: formData
+                    });
+
+                    messageEl.style.color = 'var(--primary-color)';
+                    messageEl.textContent = "Thank you! Your RSVP has been recorded, and we look forward to celebrating with you!";
+                    form.reset();
+                    toggleTextBox();
+                } catch (error) {
+                    messageEl.style.color = '#a94442';
+                    messageEl.textContent = "Something went wrong. Please try again or message us directly.";
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send RSVP';
+                }
             });
         </script>
     </body>
